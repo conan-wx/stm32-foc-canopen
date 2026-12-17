@@ -1,0 +1,48 @@
+{
+  "units": {
+    "overshoot": "% of step",
+    "settling": "s",
+    "load_return": "s",
+    "load_dip": "rpm",
+    "sat": "s"
+  },
+  "grid_candidates": 36,
+  "training_cases": 3,
+  "heldout_cases": 4,
+  "baseline": [
+    0.085,
+    4.5
+  ],
+  "selected": [
+    0.32,
+    4.5
+  ],
+  "train_baseline": {
+    "overshoot": 29.00986,
+    "settling": 0.46495,
+    "load_return": 0.2686,
+    "load_dip": 48.860536,
+    "sat": 0.303
+  },
+  "train_selected": {
+    "overshoot": 0.0,
+    "settling": 0.2456,
+    "load_return": 0.12265,
+    "load_dip": 24.496642,
+    "sat": 0.249
+  },
+  "heldout_baseline": {
+    "overshoot": 28.888277,
+    "settling": 0.5033,
+    "load_return": 0.292,
+    "load_dip": 59.440374,
+    "sat": 0.344
+  },
+  "heldout_selected": {
+    "overshoot": 0.0,
+    "settling": 0.2566,
+    "load_return": 0.13205,
+    "load_dip": 27.802698,
+    "sat": 0.279
+  }
+}

@@ -12,6 +12,7 @@
 #define FOC_BUS 12.0
 #define FOC_IMAX 3.0
 typedef struct {double sd,sq,sw,iq_ref,id,iq,vd,vq,da,db,dc; unsigned div;} Foc;
+void foc_step_tuned(Foc*,int enable,double rpm_ref,double rpm,double el,double ia,double ib,double kp,double ki);
 void foc_step(Foc*,int enable,double rpm_ref,double rpm,double el,double ia,double ib);
 typedef struct {uint16_t id;uint8_t len,data[8];} Frame;
 typedef struct {uint16_t state,cw,heartbeat,fault;uint8_t nmt,id;int8_t mode;int32_t target,rpm;uint32_t last_rpdo,last_hb;int simulated,pending;uint16_t held_cw;int32_t held_target;} Node;

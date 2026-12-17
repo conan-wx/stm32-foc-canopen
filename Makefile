@@ -21,3 +21,16 @@ firmware:
 	$(MAKE) -C 固件
 clean:
 	$(RM) -r $(BIN)
+
+.PHONY: tune
+tune: $(BIN)/servo_sim
+	python3 复现工具/速度环整定.py
+
+.PHONY: check-tune
+check-tune: tune
+	python3 自动测试/复核速度环整定.py "$(BIN)/速度环整定"
+
+.PHONY: simulate-tuned
+simulate-tuned: $(BIN)/servo_sim
+	mkdir -p "$(BIN)/整定回放"
+	./$(BIN)/servo_sim "$(BIN)/整定回放/转速与负载.csv" "$(BIN)/整定回放/CAN总线.csv" --case .0002 .0001 .055 .32 4.5
