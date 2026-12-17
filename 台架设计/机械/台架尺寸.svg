@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="570" viewBox="0 0 1140 570"><title>电机台架尺寸</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#176764"/></marker></defs><rect width="100%" height="100%" fill="#f8f9f5"/><g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#12292a">
+<text x="42" y="48" font-size="32" font-weight="700" fill="#142b2f">电机台架尺寸</text>
+<text x="43" y="80" font-size="17" font-weight="400" fill="#38585a">电机轴水平朝右。左侧电机，中部轴端罩壳，右侧控制板。</text>
+<rect x="115.25000000000003" y="157.25" width="471.49999999999994" height="307.5" rx="12" fill="#e3eded" stroke="#41666b" stroke-width="2"/>
+<circle cx="141.9" cy="438.1" r="4" fill="none" stroke="#176764" stroke-width="2"/>
+<circle cx="141.9" cy="183.9" r="4" fill="none" stroke="#176764" stroke-width="2"/>
+<circle cx="560.1" cy="438.1" r="4" fill="none" stroke="#176764" stroke-width="2"/>
+<circle cx="560.1" cy="183.9" r="4" fill="none" stroke="#176764" stroke-width="2"/>
+<rect x="205.45000000000002" y="267.95" width="84.05" height="86.1" rx="3" fill="#b8c7c9" stroke="#507273" stroke-width="2"/>
+<rect x="289.5" y="251.55" width="8.2" height="118.89999999999999" rx="0" fill="#91a8ab" stroke="#234a50" stroke-width="2"/>
+<rect x="301.8" y="241.3" width="131.2" height="139.39999999999998" rx="4" fill="none" stroke="#14786f" stroke-width="2"/>
+<rect x="455.55" y="259.75" width="102.49999999999999" height="102.49999999999999" rx="5" fill="none" stroke="#4e7871" stroke-width="2"/>
+<rect x="464.775" y="280.25" width="84.05" height="61.49999999999999" rx="0" fill="#9ac0b0" stroke="#234a50" stroke-width="2"/>
+<line x1="115.25000000000003" y1="491.4" x2="586.75" y2="491.4" stroke="#a36332" stroke-width="1.7" />
+<line x1="115.25000000000003" y1="485.4" x2="115.25000000000003" y2="497.4" stroke="#a36332" stroke-width="2" />
+<line x1="586.75" y1="485.4" x2="586.75" y2="497.4" stroke="#a36332" stroke-width="2" />
+<text x="326.0" y="483.4" font-size="15" font-weight="400" fill="#854d20">230</text>
+<line x1="609.3" y1="464.75" x2="609.3" y2="157.25" stroke="#a36332" stroke-width="1.7" />
+<line x1="603.3" y1="464.75" x2="615.3" y2="464.75" stroke="#a36332" stroke-width="2" />
+<text x="618.3" y="311.0" font-size="15" font-weight="400" fill="#854d20">150</text>
+<line x1="603.3" y1="157.25" x2="615.3" y2="157.25" stroke="#a36332" stroke-width="2" />
+<text x="700" y="150" font-size="24" font-weight="700" fill="#142b2f">电机安装与轴端防护</text>
+<text x="700" y="203" font-size="17" font-weight="400" fill="#142b2f">底板：230 × 150 × 4，四脚 Ø5.5</text>
+<text x="700" y="245" font-size="17" font-weight="400" fill="#142b2f">电机：42 × 42 × 41，转轴 Ø5</text>
+<text x="700" y="287" font-size="17" font-weight="400" fill="#142b2f">四个电机安装孔：Ø36 分度圆</text>
+<text x="700" y="329" font-size="17" font-weight="400" fill="#142b2f">轴中心距底板顶面 35，止口孔 Ø25.5</text>
+<text x="700" y="371" font-size="17" font-weight="400" fill="#142b2f">控制板外廓：41 × 30，绝缘托板 50 × 50</text>
+<text x="700" y="413" font-size="17" font-weight="400" fill="#142b2f">轴端留空；防护占位不等于强度试验</text>
+<text x="43" y="548" font-size="16" font-weight="400" fill="#38585a">俯视示意  /  尺寸单位 mm  /  加工轮廓见同目录 DXF，图中没有给出的孔位不可量图取值。</text>
+</g></svg>

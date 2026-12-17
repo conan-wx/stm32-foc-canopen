@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="786" viewBox="0 0 1280 786"><title>伺服台架接线</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#176764"/></marker></defs><rect width="100%" height="100%" fill="#f8f9f5"/><g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#12292a">
+<text x="44" y="44" font-size="31" font-weight="700" fill="#142b2f">伺服台架接线</text>
+<text x="46" y="75" font-size="17" font-weight="400" fill="#34575a">实线：低压逻辑检查。点划线：后续传感与动力接口，v1 不接入三相。</text>
+<rect x="46" y="93" width="366" height="74" rx="9" fill="#fff" stroke="#176764" stroke-width="2"/>
+<rect x="865" y="93" width="369" height="74" rx="9" fill="#fff" stroke="#176764" stroke-width="2"/>
+<text x="64" y="123" font-size="20" font-weight="700" fill="#142b2f">开发电脑</text>
+<text x="64" y="149" font-size="16" font-weight="400" fill="#142b2f">USB 数据线</text>
+<text x="886" y="123" font-size="20" font-weight="700" fill="#142b2f">B-G431B-ESC1</text>
+<text x="886" y="149" font-size="16" font-weight="400" fill="#142b2f">保留子板，Micro-USB</text>
+<line x1="413" y1="139" x2="860" y2="139" stroke="#176764" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="430" y="125" font-size="17" font-weight="400" fill="#176764">板载 ST-LINK 调试；断开动力源线</text>
+<rect x="46" y="192" width="366" height="74" rx="9" fill="#fff" stroke="#176764" stroke-width="2"/>
+<rect x="865" y="192" width="369" height="74" rx="9" fill="#fff" stroke="#176764" stroke-width="2"/>
+<text x="64" y="222" font-size="20" font-weight="700" fill="#142b2f">PCAN-USB 隔离版</text>
+<text x="64" y="248" font-size="16" font-weight="400" fill="#142b2f">D-Sub：7 / 2 / 3</text>
+<text x="886" y="222" font-size="20" font-weight="700" fill="#142b2f">主板 J1</text>
+<text x="886" y="248" font-size="16" font-weight="400" fill="#142b2f">2 = CANH，3 = CANL，4 = GND；1 不接</text>
+<line x1="413" y1="238" x2="860" y2="238" stroke="#176764" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="430" y="224" font-size="17" font-weight="400" fill="#176764">CAN_H / CAN_L / CAN_GND</text>
+<rect x="46" y="291" width="366" height="74" rx="9" fill="#fff" stroke="#176764" stroke-width="2"/>
+<rect x="865" y="291" width="369" height="74" rx="9" fill="#fff" stroke="#176764" stroke-width="2"/>
+<text x="64" y="321" font-size="20" font-weight="700" fill="#142b2f">总线首端</text>
+<text x="64" y="347" font-size="16" font-weight="400" fill="#142b2f">外接 120 Ω，内置跳线禁用</text>
+<text x="886" y="321" font-size="20" font-weight="700" fill="#142b2f">总线末端</text>
+<text x="886" y="347" font-size="16" font-weight="400" fill="#142b2f">外接 120 Ω；完全断电约 60 Ω</text>
+<line x1="413" y1="337" x2="860" y2="337" stroke="#176764" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="430" y="323" font-size="17" font-weight="400" fill="#176764">两端各一只；外置方式下板载终端关闭</text>
+<rect x="46" y="390" width="366" height="74" rx="9" fill="#fff" stroke="#9d4f2e" stroke-width="2"/>
+<rect x="865" y="390" width="369" height="74" rx="9" fill="#fff" stroke="#9d4f2e" stroke-width="2"/>
+<text x="64" y="420" font-size="20" font-weight="700" fill="#142b2f">QBL4208 霍尔细线</text>
+<text x="64" y="446" font-size="16" font-weight="400" fill="#142b2f">红 5V；蓝 A、绿 B、白 C；黑地</text>
+<text x="886" y="420" font-size="20" font-weight="700" fill="#142b2f">J8 传感器</text>
+<text x="886" y="446" font-size="16" font-weight="400" fill="#142b2f">1=5V，2/3/4=H1/H2/H3，5=GND</text>
+<line x1="413" y1="436" x2="860" y2="436" stroke="#9d4f2e" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="430" y="422" font-size="17" font-weight="400" fill="#9d4f2e">板端 / 手转观察，先检查电平</text>
+<rect x="46" y="489" width="366" height="74" rx="9" fill="#fff" stroke="#9d4f2e" stroke-width="2"/>
+<rect x="865" y="489" width="369" height="74" rx="9" fill="#fff" stroke="#9d4f2e" stroke-width="2"/>
+<text x="64" y="519" font-size="20" font-weight="700" fill="#142b2f">QBL4208 三相粗线</text>
+<text x="64" y="545" font-size="16" font-weight="400" fill="#142b2f">黄 U、红 V、黑 W；两束都有红黑</text>
+<text x="886" y="519" font-size="20" font-weight="700" fill="#142b2f">主板 J7</text>
+<text x="886" y="545" font-size="16" font-weight="400" fill="#142b2f">PHASE1 / PHASE2 / PHASE3</text>
+<line x1="413" y1="535" x2="860" y2="535" stroke="#9d4f2e" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="430" y="521" font-size="17" font-weight="400" fill="#9d4f2e">拟接三相，未校准，封帽</text>
+<rect x="46" y="588" width="366" height="74" rx="9" fill="#fff" stroke="#9d4f2e" stroke-width="2"/>
+<rect x="865" y="588" width="369" height="74" rx="9" fill="#fff" stroke="#9d4f2e" stroke-width="2"/>
+<text x="64" y="618" font-size="20" font-weight="700" fill="#142b2f">预留动力源、近源熔丝</text>
+<text x="64" y="644" font-size="16" font-weight="400" fill="#142b2f">带人工复位的急停和直流接触器</text>
+<text x="886" y="618" font-size="20" font-weight="700" fill="#142b2f">主板功率输入</text>
+<text x="886" y="644" font-size="16" font-weight="400" fill="#142b2f">J5/J6 区域，按板上 + / − 丝印</text>
+<line x1="413" y1="634" x2="860" y2="634" stroke="#9d4f2e" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="430" y="620" font-size="17" font-weight="400" fill="#9d4f2e">与 USB 分支独立；本版不接</text>
+<text x="46" y="743" font-size="16" font-weight="400" fill="#73432d">逻辑响应不能证明功率关断或电机安全；实物上未执行开桥、测流或闭环试验。</text>
+</g></svg>

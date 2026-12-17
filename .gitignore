@@ -1,0 +1,16 @@
+/build/
+/install/
+/log/
+/复现输出/
+**/build/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*.blend1
+*.o
+*.elf
+*.hex
+*.bin
+
+!固件/参考构建/通信监视器.bin

@@ -1,0 +1,17 @@
+{
+  "duration_s": 5.0,
+  "trace_samples": 10001,
+  "load_step_Nm": 0.055,
+  "load_speed_dip_rpm": 41.813373,
+  "initial_overshoot_rpm": 127.595132,
+  "max_abs_measured_iq_A": 3.000174,
+  "steady_windows_max_abs_error_rpm": [
+    1.9999999949504854e-05,
+    0.09643100000005234,
+    2.0000000006348273e-05,
+    0.000963
+  ],
+  "rpdo_watchdog_fault_s": 1.891,
+  "last_rpdo_s": 1.79,
+  "max_abs_three_phase_sum_A": 1.0000000004728449e-06
+}

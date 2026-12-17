@@ -1,0 +1,12 @@
+编号,元件或加工件,型号或尺寸,数量,用途或适配边界,来源或图纸
+E01,主控与逆变桥,ST B-G431B-ESC1 / MB1419，STM32G431CBU6,1,保留 ST-LINK 子板，本版仅逻辑供电,https://www.st.com/en/evaluation-tools/b-g431b-esc1.html
+E02,无刷电机,ADI/Trinamic QBL4208-41-04-006，24 V，8 极,1,无后缀型号，三路霍尔；无连续绝对角传感器,https://www.analog.com/media/en/technical-documentation/data-sheets/QBL4208_manual_Rev1.07.pdf
+E03,USB-CAN,PEAK PCAN-USB IPEH-002022 光电隔离版,1,D-Sub 2=L、7=H、3=GND；经典 CAN,https://www.peak-system.com/products/hardware/external-pc-interfaces/pcan-usb/?L=1
+E04,总线线束,DB9 母头、120 Ω 双绞线约 1 m、120 Ω 1% 外部终端×2,1,只接 H/L/CAN_GND；J1-1 不供电,电气/逐针接线.md
+E05,USB 数据线,USB-A 至 Micro-USB，带数据线芯,1,子板烧录调试；v1 不接 J5/J6,电气/逐针接线.md
+M01,底板,6061 铝板 230×150×4 mm,1,角孔固定于实验台,机械/底板.dxf
+M02,电机安装面及底脚,4 mm 铝板，直角角码/整体加工；Ø36 孔圆、4×Ø4.4,1,电机盲孔 M4 深 3.5，选择螺钉实际旋入量,机械/电机安装面.dxf
+M03,轴端护罩,3 mm 透明聚碳酸酯，64×68×70 mm 占位，背部封口,1,未进行冲击等级试验；本版不旋转，不带任何外加负载,机械/电机试验台.scad
+M04,绝缘托板,50×50×3 mm，绝缘隔柱、线夹,1,避免压元件；桌面固定,机械/控制板托板.dxf
+M05,紧固件,M4 电机固定×4、支座脚×4、罩壳角码；M3 托板固定×4,1,套；长度按量得板厚、垫片与盲孔确定,README.md
+P01,未来动力链（未选型、未接）,低压隔离限流直流源、熔丝、直流额定接触器、手动复位急停、母线回生吸收,1,额定、保护和散热经台架复核后再选；USB/CAN 测试不需要,电气/逐针接线.md
