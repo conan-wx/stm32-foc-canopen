@@ -34,3 +34,9 @@ check-tune: tune
 simulate-tuned: $(BIN)/servo_sim
 	mkdir -p "$(BIN)/整定回放"
 	./$(BIN)/servo_sim "$(BIN)/整定回放/转速与负载.csv" "$(BIN)/整定回放/CAN总线.csv" --case .0002 .0001 .055 .32 4.5
+
+.PHONY: sil-build sil-test
+sil-build:
+	$(MAKE) -C 固件/核内试验
+sil-test: sil-build
+	python3 自动测试/仿真核内闭环.py

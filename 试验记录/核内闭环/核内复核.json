@@ -1,0 +1,39 @@
+{
+  "cpu": "Cortex-M4",
+  "modes": "Thumb/M-class, software float",
+  "simulation_cycles": 25601,
+  "telemetry_samples": 321,
+  "telemetry_period_ms": 4,
+  "verified_sample_limits": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    0
+  ],
+  "max_difference": {
+    "time_ms": 0,
+    "target_rpm": 0,
+    "speed_mrpm": 0,
+    "id_mA": 0,
+    "iq_mA": 0,
+    "iq_ref_mA": 0,
+    "duty_u_ppm": 0,
+    "duty_v_ppm": 0,
+    "duty_w_ppm": 0,
+    "statusword": 0
+  },
+  "records_byte_identical": true,
+  "last_rpdo_us": 940000,
+  "fault_us": 1041000,
+  "fault_code": "0x8130",
+  "elf_text_entry": "0x08000045",
+  "sram_bytes": 16384,
+  "minimum_untouched_gap_bytes": 2900,
+  "mmio_mapped": false
+}
