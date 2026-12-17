@@ -1,4 +1,7 @@
 #include "servo.h"
+#include "feedback.h"
+#include <errno.h>
+#include <inttypes.h>
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -15,16 +18,35 @@ static Plant add(Plant a,Plant d,double h){return (Plant){a.d+d.d*h,a.q+d.q*h,a.
 static void logframe(FILE*f,unsigned tick,const char *dir,const Frame*x){if(!f)return;fprintf(f,"%.5f,%s,%03X,%u,",tick*FOC_DT,dir,x->id,x->len);for(int i=0;i<x->len;i++)fprintf(f,"%02X",x->data[i]);fputc('\n',f);}
 static void deliver(Node*n,FILE*f,unsigned tick,Frame x){Frame o;logframe(f,tick,"master",&x);if(node_rx(n,&x,tick/20,&o))logframe(f,tick,"node",&o);}
 static int parse_positive(const char*s,double*val,double lo,double hi){char*end;double x=strtod(s,&end);if(!*s||*end||!isfinite(x)||x<lo||x>hi)return 0;*val=x;return 1;}
+static int parse_u32(const char*s,uint32_t *value,uint32_t lo,uint32_t hi){
+ char *end;
+ if(*s<'0'||*s>'9')return 0;
+ errno=0;uintmax_t x=strtoumax(s,&end,10);
+ if(*end||errno||x<lo||x>hi)return 0;
+ *value=(uint32_t)x;return 1;
+}
 int main(int argc,char **argv){
  int score=argc==7 && !strcmp(argv[1],"--sweep");
  int custom=argc==9 && !strcmp(argv[3],"--case");
+ int feedback=argc==9 && !strcmp(argv[3],"--feedback");
+ EncoderFault encoder={0};
+ if(feedback){
+  double offset,jitter;uint32_t da,ds;
+  if(!parse_positive(argv[4],&offset,-180,180)||!parse_positive(argv[5],&jitter,0,90)||
+     !parse_u32(argv[6],&da,0,FEEDBACK_MAX_DELAY)||!parse_u32(argv[7],&ds,0,FEEDBACK_MAX_DELAY)||
+     !parse_u32(argv[8],&encoder.seed,1,UINT32_MAX))return 2;
+  encoder.offset_rad=offset*(FOC_PI/180);encoder.jitter_peak_rad=jitter*(FOC_PI/180);
+  encoder.angle_delay=da;encoder.speed_delay=ds;speed_kp=.32;speed_ki=4.5;
+ }
  if(score||custom){char **p=argv+(score?2:4);if(!parse_positive(p[0],&plant_j,.00005,.0008)||!parse_positive(p[1],&plant_b,0,.002)||!parse_positive(p[2],&load_magnitude,0,.2)||!parse_positive(p[3],&speed_kp,.01,1)||!parse_positive(p[4],&speed_ki,.1,40))return 2;}
  double over[3]={0},outside[4]={0},worst[4]={0};unsigned saturated=0;
 
- if(!score && !custom && argc!=3 && argc!=4){fprintf(stderr,"用法：%s 轨迹.csv 总线.csv [timeout | --case J B load Kp Ki]\n",argv[0]);return 2;}
+ if(!score && !custom && !feedback && argc!=3 && argc!=4){fprintf(stderr,"用法：%s 轨迹.csv 总线.csv [timeout | --case J B load Kp Ki | --feedback 零偏_电角度 噪声峰值_电角度 角度延迟步数 转速延迟步数 种子]\n",argv[0]);return 2;}
  int timeout=argc==4&&!strcmp(argv[3],"timeout");if(argc==4&&!timeout)return 2;
  FILE *s=score?NULL:fopen(argv[1],"w"),*bus=score?NULL:fopen(argv[2],"w");if(!score&&(!s||!bus)){perror("输出");return 2;}
- if(!score)fputs("time_s,target_rpm,speed_rpm,theta_m_rad,theta_e_rad,id_A,iq_A,iq_ref_A,ia_A,ib_A,ic_A,load_Nm,vd_V,vq_V,duty_a,duty_b,duty_c,statusword,nmt\n",s);
+ if(!score)fputs("time_s,target_rpm,speed_rpm,theta_m_rad,theta_e_rad,id_A,iq_A,iq_ref_A,ia_A,ib_A,ic_A,load_Nm,vd_V,vq_V,duty_a,duty_b,duty_c,statusword,nmt",s);
+ if(feedback)fputs(",theta_e_error_deg,rpm_feedback",s);
+ if(!score)fputc('\n',s);
  if(!score)fputs("time_s,sender,cob_id_hex,dlc,data_hex\n",bus);
  Node n;node_init(&n,1,1);Frame boot=node_boot(&n);logframe(bus,0,"node",&boot);
  Foc c={0};Plant p={0};
@@ -44,7 +66,12 @@ int main(int argc,char **argv){
   double ia=a,ib=-.5*a+sqrt(3)*.5*b,ic=-ia-ib;
   double load=(k>=30000 && k<42000)?load_magnitude:0;
   double rpm=p.w*(60/(2*FOC_PI));
-  foc_step_tuned(&c,n.state==ST_ENABLED,n.target,rpm,we,ia,ib,speed_kp,speed_ki);
+  EncoderSample readback=feedback?observe(&encoder,k,we,rpm):(EncoderSample){we,rpm};
+  foc_step_tuned(&c,n.state==ST_ENABLED,n.target,readback.rpm,readback.angle_rad,ia,ib,speed_kp,speed_ki);
+  if(feedback && !(isfinite(p.th)&&fabs(rpm)<10000&&fabs(p.d)<35&&fabs(p.q)<35&&
+      c.da>=-1e-12&&c.da<=1+1e-12&&c.db>=-1e-12&&c.db<=1+1e-12&&c.dc>=-1e-12&&c.dc<=1+1e-12)){
+   fprintf(stderr,"仿真超出积分范围，时间 %.5f s\n",t);fclose(s);fclose(bus);return 3;
+  }
   if(score && k>=4000){
    int stage=k<30000?0:k<42000?3:k<51000?-1:k<80000?1:2;
    if(stage>=0){
@@ -57,7 +84,9 @@ int main(int argc,char **argv){
   }
   if(!score && k%10==0){
    double e=fmod(we,2*FOC_PI);if(e<0)e+=2*FOC_PI;
-   fprintf(s,"%.4f,%d,%.6f,%.7f,%.7f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.4f,%.6f,%.6f,%.6f,%.6f,%.6f,%u,%u\n",t,(int)n.target,rpm,p.th,e,p.d,p.q,c.iq_ref,ia,ib,ic,load,c.vd,c.vq,c.da,c.db,c.dc,n.state,n.nmt);
+   fprintf(s,"%.4f,%d,%.6f,%.7f,%.7f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.4f,%.6f,%.6f,%.6f,%.6f,%.6f,%u,%u",t,(int)n.target,rpm,p.th,e,p.d,p.q,c.iq_ref,ia,ib,ic,load,c.vd,c.vq,c.da,c.db,c.dc,n.state,n.nmt);
+   if(feedback)fprintf(s,",%.6f,%.6f",(readback.angle_rad-we)*(180/FOC_PI),readback.rpm);
+   fputc('\n',s);
   }
   /* Reconstruct the ideal averaged phase voltage from all three bridge duties. */
   double va=FOC_BUS*(2*c.da-c.db-c.dc)/3,vb=FOC_BUS*(c.db-c.dc)/sqrt(3);

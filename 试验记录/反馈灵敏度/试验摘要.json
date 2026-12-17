@@ -1,0 +1,45 @@
+{
+  "sample_s": 0.0005,
+  "integration_s": 5e-05,
+  "cases": 42,
+  "criteria": {
+    "steady_abs_error_rpm": 10.0,
+    "load_dip_rpm": 90.0,
+    "max_step_overshoot_pct": 10.0,
+    "max_settle_or_observation_s": 0.85,
+    "peak_true_current_A": 3.5
+  },
+  "groups": {
+    "ideal": {
+      "pass": 1,
+      "fail": 0,
+      "integration_range": 0
+    },
+    "zero": {
+      "pass": 8,
+      "fail": 3,
+      "integration_range": 0
+    },
+    "jitter": {
+      "pass": 9,
+      "fail": 0,
+      "integration_range": 0
+    },
+    "angle_latency": {
+      "pass": 3,
+      "fail": 3,
+      "integration_range": 0
+    },
+    "speed_latency": {
+      "pass": 4,
+      "fail": 2,
+      "integration_range": 0
+    },
+    "combined": {
+      "pass": 6,
+      "fail": 3,
+      "integration_range": 0
+    }
+  },
+  "baseline_error_rpm": 0.019372
+}

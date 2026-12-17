@@ -6,7 +6,7 @@ BIN = build
 all: $(BIN)/servo_sim
 $(BIN):
 	mkdir -p $@
-$(BIN)/servo_sim: $(SRC)/simulation.c $(SRC)/foc.c $(SRC)/node.c $(SRC)/servo.h | $(BIN)
+$(BIN)/servo_sim: $(SRC)/simulation.c $(SRC)/foc.c $(SRC)/node.c $(SRC)/servo.h $(SRC)/feedback.h | $(BIN)
 	$(CC) $(CFLAGS) $(SRC)/simulation.c $(SRC)/foc.c $(SRC)/node.c -lm -o $@
 simulate: $(BIN)/servo_sim
 	mkdir -p "$(BIN)/输出"
@@ -40,3 +40,7 @@ sil-build:
 	$(MAKE) -C 固件/核内试验
 sil-test: sil-build
 	python3 自动测试/仿真核内闭环.py
+
+.PHONY: feedback-test
+feedback-test: $(BIN)/servo_sim
+	python3 复现工具/反馈灵敏度.py
