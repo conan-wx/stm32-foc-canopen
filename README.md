@@ -12,7 +12,11 @@
 
 按第 5 版主机仿真记录回放节点状态、给定和报文。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC5%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E5%A4%B1%E8%81%94%E6%81%A2%E5%A4%8D%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F%E5%BD%95%E5%83%8F.mp4)
 
-第 5 版 Blender 短片正在渲染。
+### Blender 短片：失联后重新使能
+
+[![Blender 短片：失联后重新使能的动图预览](作品演示/第5版/三维短片/失联后重新使能预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC5%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E5%A4%B1%E8%81%94%E5%90%8E%E9%87%8D%E6%96%B0%E4%BD%BF%E8%83%BD.mp4)
+
+丢状态反馈时主站发出禁用；丢速度给定时节点由看门狗闭锁。短片把这两种中断分开演示。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC5%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E5%A4%B1%E8%81%94%E5%90%8E%E9%87%8D%E6%96%B0%E4%BD%BF%E8%83%BD.mp4)
 
 [试验数据与复现](技术文档/失联后重新使能.md) · [录像复现与首版存档](作品演示/README.md)
 
