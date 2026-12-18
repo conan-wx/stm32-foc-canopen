@@ -4,19 +4,17 @@
 
 ## 演示视频
 
-### 三维短片：电机剖面与转速控制
+第 5 版录像为 2560 × 1440、无声。下方动图用于预览，点开或下载可看完整 MP4。
 
-[![电机剖面与转速控制](作品演示/剖面短片预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/作品演示/电机剖面与转速控制.mp4)
+### 原生仿真：通信中断与恢复
 
-[下载 2K 原片](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/作品演示/电机剖面与转速控制.mp4) · 用定子、四对磁极和转子电角度解释电流环，再对照加载和反转记录。
+[![原生仿真：通信中断与恢复的动图预览](作品演示/第5版/原生仿真/失联恢复原生仿真预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC5%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E5%A4%B1%E8%81%94%E6%81%A2%E5%A4%8D%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F%E5%BD%95%E5%83%8F.mp4)
 
-### 原生仿真录像
+按第 5 版主机仿真记录回放节点状态、给定和报文。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC5%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E5%A4%B1%E8%81%94%E6%81%A2%E5%A4%8D%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F%E5%BD%95%E5%83%8F.mp4)
 
-[![电流与转速原生回放](作品演示/原生回放预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/作品演示/电流与转速原生回放.mp4)
+第 5 版 Blender 短片正在渲染。
 
-[下载 2K 原片](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/作品演示/电流与转速原生回放.mp4) · 主机仿真示波器，原尺寸 2560 × 1440，50 帧/秒，无声。图中是模型计算值和仿真总线记录。
-
-[视频复现](作品演示/README.md)
+[试验数据与复现](技术文档/失联后重新使能.md) · [录像复现与首版存档](作品演示/README.md)
 
 ## 转速与负载
 
