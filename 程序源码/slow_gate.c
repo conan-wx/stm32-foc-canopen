@@ -11,7 +11,28 @@ const char *gate_name(GateState s) {
     return a[s];
 }
 void gate_init(SlowGate *g,uint8_t id) {
-    *g=(SlowGate){0}; master_init(&g->m,id);
+    gate_init_timed(g,id,GATE_STRICT_10);
+}
+void gate_init_timed(SlowGate *g,uint8_t id,GateTiming timing) {
+    *g=(SlowGate){.timing=timing==GATE_JITTER_8_12 ? timing : GATE_STRICT_10};
+    master_init(&g->m,id);
+}
+static unsigned upper(const SlowGate *g) {
+    return g->timing==GATE_JITTER_8_12 ? GATE_JITTER_MAX_MS : SLOW_PERIOD_MS;
+}
+static int spacing(const SlowGate *g,uint32_t dt) {
+    unsigned lo=g->timing==GATE_JITTER_8_12 ? GATE_JITTER_MIN_MS : SLOW_PERIOD_MS;
+    return dt>=lo && dt<=upper(g);
+}
+uint32_t gate_span(const SlowGate *g) {
+    return g->count ? g->receipt[g->count-1]-g->receipt[0] : 0;
+}
+static void record_low(SlowGate *g,uint32_t t) {
+    if(g->count==SLOW_COUNT) {
+        for(unsigned i=1;i<SLOW_COUNT;i++) g->receipt[i-1]=g->receipt[i];
+        --g->count;
+    }
+    g->receipt[g->count++]=t;
 }
 int gate_permit(SlowGate *g,uint32_t t) {
     if(!fresh(g,t)) { revoke(g); return 0; }
@@ -32,14 +53,16 @@ int gate_report(SlowGate *g,const Frame *f,uint32_t t) {
     if(g->m.seen && (gap==0 || gap>=UINT32_C(0x80000000))) return 0;
     if(g->m.seen && gap>SLOW_MAX_AGE_MS) revoke(g);
     int low=read_low(f);
-    if(g->phase==G_HANDSHAKE && (gap!=SLOW_PERIOD_MS || !low)) revoke(g);
+    if(g->phase==G_HANDSHAKE && (!spacing(g,gap) || !low)) revoke(g);
     master_report(&g->m,f,t);
     if(g->phase==G_OBSERVING) {
         if(g->m.status!=ST_DISABLED && g->m.status!=ST_FAULT) {revoke(g);return 1;}
         if(!low) g->count=0;
-        else if(gap!=SLOW_PERIOD_MS) g->count=1;
-        else ++g->count;
-        if(g->count==SLOW_COUNT) {
+        else {
+            if(!spacing(g,gap)) g->count=0;
+            record_low(g,t);
+        }
+        if(g->count==SLOW_COUNT && gate_span(g)>=GATE_MIN_SPAN_MS) {
             if(master_authorize(&g->m,t)) g->phase=G_HANDSHAKE;
             else revoke(g);
         }
@@ -51,7 +74,7 @@ int gate_report(SlowGate *g,const Frame *f,uint32_t t) {
     return 1;
 }
 Frame gate_cycle(SlowGate *g,uint32_t t) {
-    if(!fresh(g,t) || (g->phase==G_HANDSHAKE && t-g->m.last_report>SLOW_PERIOD_MS))
+    if(!fresh(g,t) || (g->phase==G_HANDSHAKE && t-g->m.last_report>upper(g)))
         revoke(g);
     return master_cycle(&g->m,t);
 }

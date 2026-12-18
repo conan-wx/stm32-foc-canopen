@@ -67,3 +67,14 @@ recovery-plant-test: $(BIN)/recovery_plant $(BIN)/gate_edges
 	$(BIN)/recovery_plant > "$(BIN)/低速再使能/逐次记录.csv"
 	python3 自动测试/复核低速恢复.py "$(BIN)/低速再使能/逐次记录.csv" "$(BIN)/低速再使能/结果.csv"
 	python3 复现工具/绘制低速再使能.py "$(BIN)/低速再使能/逐次记录.csv" "$(BIN)/低速再使能/轴速对照.svg"
+
+.PHONY: jitter-test
+$(BIN)/jitter_trial: $(SRC)/反馈抖动.c $(SRC)/slow_gate.c $(SRC)/slow_gate.h $(SRC)/recovery.c $(SRC)/recovery.h $(SRC)/node.c $(SRC)/foc.c $(SRC)/plant.h $(SRC)/servo.h | $(BIN)
+	$(CC) $(CFLAGS) -I$(SRC) $(SRC)/反馈抖动.c $(SRC)/slow_gate.c $(SRC)/recovery.c $(SRC)/node.c $(SRC)/foc.c -lm -o $@
+$(BIN)/jitter_edges: 自动测试/抖动判据.c $(SRC)/slow_gate.c $(SRC)/slow_gate.h $(SRC)/recovery.c $(SRC)/recovery.h $(SRC)/servo.h | $(BIN)
+	$(CC) $(CFLAGS) -I$(SRC) 自动测试/抖动判据.c $(SRC)/slow_gate.c $(SRC)/recovery.c -o $@
+jitter-test: $(BIN)/jitter_trial $(BIN)/jitter_edges
+	$(BIN)/jitter_edges
+	mkdir -p "$(BIN)/反馈抖动"
+	$(BIN)/jitter_trial > "$(BIN)/反馈抖动/逐毫秒.csv"
+	python3 自动测试/复核反馈抖动.py "$(BIN)/反馈抖动/逐毫秒.csv"

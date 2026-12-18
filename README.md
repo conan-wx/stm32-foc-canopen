@@ -1,24 +1,28 @@
 # STM32 无刷电机伺服与 CANopen
 
-主机仿真用一套 C 控制代码跑永磁同步电机模型：电流环 20 kHz，速度环 1 kHz。CAN 主站下发使能和速度指令，节点返回状态字和实际转速。目标板为 STM32G431 的 B-G431B-ESC1；板端固件保持功率输出禁用，仿真闭环不等同于实机调速。
+主机用 C 程序模拟永磁同步电机；电流环 20 kHz，速度环 1 kHz。CAN 主站下发使能和转速给定，节点回传状态字和模型转速。目标板为 STM32G431 的 B-G431B-ESC1，板端功率输出保持禁用，尚未做实机调速。
 
 ## 演示视频
 
-第 6 版，2560 × 1440，无音轨。下方是缩略预览，点图可打开完整 MP4。
+第 7 版，2560 × 1440，无音轨。下方是缩略预览，点图可打开完整 MP4。
 
-### 原生仿真：低速再使能
+### 原生仿真：五帧低速反馈
 
-[![原生仿真：低速再使能的预览](作品演示/第6版/原生仿真/低速再使能原生预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC6%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E4%BD%8E%E9%80%9F%E5%86%8D%E4%BD%BF%E8%83%BD%E5%8E%9F%E7%94%9F%E5%9B%9E%E6%94%BE.mp4)
+[![原生仿真：五帧低速反馈的预览](作品演示/第7版/原生仿真/反馈资格逐毫秒回放预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC7%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E5%8F%8D%E9%A6%88%E8%B5%84%E6%A0%BC%E9%80%90%E6%AF%AB%E7%A7%92%E5%9B%9E%E6%94%BE.mp4)
 
-看门狗触发、给定清零时，模型轴速还有约 600 转/分。沿着两条曲线，可以看到原主站和新主站分别在什么速度重新使能。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC6%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E4%BD%8E%E9%80%9F%E5%86%8D%E4%BD%BF%E8%83%BD%E5%8E%9F%E7%94%9F%E5%9B%9E%E6%94%BE.mp4)
+两组都收到五帧低速反馈。把时间线放慢，可以看见一组开始握手，另一组还在等。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC7%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E5%8F%8D%E9%A6%88%E8%B5%84%E6%A0%BC%E9%80%90%E6%AF%AB%E7%A7%92%E5%9B%9E%E6%94%BE.mp4)
 
-### 三维短片：测速盘与低速门
+### 三维短片：反馈没踩准十毫秒
 
-[![三维短片：测速盘与低速门的预览](作品演示/第6版/三维短片/测速盘与低速门预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC6%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E6%B5%8B%E9%80%9F%E7%9B%98%E4%B8%8E%E4%BD%8E%E9%80%9F%E9%97%A8.mp4)
+[![三维短片：反馈没踩准十毫秒的预览](作品演示/第7版/三维短片/反馈没踩准十毫秒预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC7%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E5%8F%8D%E9%A6%88%E6%B2%A1%E8%B8%A9%E5%87%86%E5%8D%81%E6%AF%AB%E7%A7%92.mp4)
 
-橙针是给定，青针是模型轴速。五颗活动柱跟着五条低速反馈依次升起，随后节点才以零给定使能。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC6%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E6%B5%8B%E9%80%9F%E7%9B%98%E4%B8%8E%E4%BD%8E%E9%80%9F%E9%97%A8.mp4)
+把接收时刻排上同一把毫秒尺：就算首尾相隔 40 ms，其中一段太短，主机也不会放行。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC7%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E5%8F%8D%E9%A6%88%E6%B2%A1%E8%B8%A9%E5%87%86%E5%8D%81%E6%AF%AB%E7%A7%92.mp4)
 
-[第 6 版试验与复现](技术文档/低速后重新使能.md) · [历版录像](作品演示/README.md)
+[第 7 版试验与复现](技术文档/反馈抖动.md) · [历版录像](作品演示/README.md)
+
+## 五个低速读数要看多久
+
+主机在 20、29、40、49、60 ms 收到五个 20 rpm 的反馈，首尾正好相隔 40 ms，此时开始重新使能。五个读数只跨 32 ms 时，主机继续等。 在通过的那组仿真中，节点于 130 ms 采纳 −240 rpm 的新给定；这个数是给定，不是测得的轴速。 [试验与复现](技术文档/反馈抖动.md)
 
 ## 低速后重新使能
 
