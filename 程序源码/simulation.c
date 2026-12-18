@@ -6,15 +6,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-typedef struct{double d,q,w,th;} Plant;
+#include "plant.h"
 static double plant_j=FOC_J,plant_b=FOC_B,load_magnitude=.055,speed_kp=.085,speed_ki=4.5;
-static Plant rhs(Plant p,double va,double vb,double load){
- double angle=p.th*FOC_PP,cs=cos(angle),sn=sin(angle),we=p.w*FOC_PP;
- double vd=va*cs+vb*sn,vq=-va*sn+vb*cs;
- return (Plant){(vd-FOC_R*p.d+we*FOC_L*p.q)/FOC_L,(vq-FOC_R*p.q-we*(FOC_L*p.d+FOC_FLUX))/FOC_L,
- (1.5*FOC_PP*FOC_FLUX*p.q-plant_b*p.w-load)/plant_j,p.w};
-}
-static Plant add(Plant a,Plant d,double h){return (Plant){a.d+d.d*h,a.q+d.q*h,a.w+d.w*h,a.th+d.th*h};}
 static void logframe(FILE*f,unsigned tick,const char *dir,const Frame*x){if(!f)return;fprintf(f,"%.5f,%s,%03X,%u,",tick*FOC_DT,dir,x->id,x->len);for(int i=0;i<x->len;i++)fprintf(f,"%02X",x->data[i]);fputc('\n',f);}
 static void deliver(Node*n,FILE*f,unsigned tick,Frame x){Frame o;logframe(f,tick,"master",&x);if(node_rx(n,&x,tick/20,&o))logframe(f,tick,"node",&o);}
 static int parse_positive(const char*s,double*val,double lo,double hi){char*end;double x=strtod(s,&end);if(!*s||*end||!isfinite(x)||x<lo||x>hi)return 0;*val=x;return 1;}
@@ -88,12 +81,7 @@ int main(int argc,char **argv){
    if(feedback)fprintf(s,",%.6f,%.6f",(readback.angle_rad-we)*(180/FOC_PI),readback.rpm);
    fputc('\n',s);
   }
-  /* Reconstruct the ideal averaged phase voltage from all three bridge duties. */
-  double va=FOC_BUS*(2*c.da-c.db-c.dc)/3,vb=FOC_BUS*(c.db-c.dc)/sqrt(3);
-  if(n.state==ST_ENABLED){Plant k1=rhs(p,va,vb,load);Plant k2=rhs(add(p,k1,FOC_DT*.5),va,vb,load);p=add(p,k2,FOC_DT);}
-  else { /* Disconnected ideal phases: no braking torque; windage and external load remain. */
-   p.d=p.q=0;p.w+=FOC_DT*(-plant_b*p.w-load)/plant_j;p.th+=FOC_DT*p.w;
-  }
+  p=plant_advance(p,&c,n.state==ST_ENABLED,load,plant_j,plant_b);
  }
  if(score){
   printf("%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n",over[0],over[1],over[2],outside[0],outside[1],outside[2],outside[3],worst[3],saturated*FOC_DT);

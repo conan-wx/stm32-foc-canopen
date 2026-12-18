@@ -4,21 +4,25 @@
 
 ## 演示视频
 
-第 5 版录像为 2560 × 1440、无声。下方动图用于预览，点开或下载可看完整 MP4。
+第 6 版，2560 × 1440，无音轨。下方是缩略预览，点图可打开完整 MP4。
 
-### 原生仿真：通信中断与恢复
+### 原生仿真：低速再使能
 
-[![原生仿真：通信中断与恢复的动图预览](作品演示/第5版/原生仿真/失联恢复原生仿真预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC5%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E5%A4%B1%E8%81%94%E6%81%A2%E5%A4%8D%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F%E5%BD%95%E5%83%8F.mp4)
+[![原生仿真：低速再使能的预览](作品演示/第6版/原生仿真/低速再使能原生预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC6%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E4%BD%8E%E9%80%9F%E5%86%8D%E4%BD%BF%E8%83%BD%E5%8E%9F%E7%94%9F%E5%9B%9E%E6%94%BE.mp4)
 
-按第 5 版主机仿真记录回放节点状态、给定和报文。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC5%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E5%A4%B1%E8%81%94%E6%81%A2%E5%A4%8D%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F%E5%BD%95%E5%83%8F.mp4)
+看门狗触发、给定清零时，模型轴速还有约 600 转/分。沿着两条曲线，可以看到原主站和新主站分别在什么速度重新使能。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC6%E7%89%88/%E5%8E%9F%E7%94%9F%E4%BB%BF%E7%9C%9F/%E4%BD%8E%E9%80%9F%E5%86%8D%E4%BD%BF%E8%83%BD%E5%8E%9F%E7%94%9F%E5%9B%9E%E6%94%BE.mp4)
 
-### Blender 短片：失联后重新使能
+### 三维短片：测速盘与低速门
 
-[![Blender 短片：失联后重新使能的动图预览](作品演示/第5版/三维短片/失联后重新使能预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC5%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E5%A4%B1%E8%81%94%E5%90%8E%E9%87%8D%E6%96%B0%E4%BD%BF%E8%83%BD.mp4)
+[![三维短片：测速盘与低速门的预览](作品演示/第6版/三维短片/测速盘与低速门预览.webp)](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC6%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E6%B5%8B%E9%80%9F%E7%9B%98%E4%B8%8E%E4%BD%8E%E9%80%9F%E9%97%A8.mp4)
 
-丢状态反馈时主站发出禁用；丢速度给定时节点由看门狗闭锁。短片把这两种中断分开演示。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC5%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E5%A4%B1%E8%81%94%E5%90%8E%E9%87%8D%E6%96%B0%E4%BD%BF%E8%83%BD.mp4)
+橙针是给定，青针是模型轴速。五颗活动柱跟着五条低速反馈依次升起，随后节点才以零给定使能。 [下载完整 MP4](https://raw.githubusercontent.com/conan-wx/stm32-foc-canopen/main/%E4%BD%9C%E5%93%81%E6%BC%94%E7%A4%BA/%E7%AC%AC6%E7%89%88/%E4%B8%89%E7%BB%B4%E7%9F%AD%E7%89%87/%E6%B5%8B%E9%80%9F%E7%9B%98%E4%B8%8E%E4%BD%8E%E9%80%9F%E9%97%A8.mp4)
 
-[试验数据与复现](技术文档/失联后重新使能.md) · [录像复现与首版存档](作品演示/README.md)
+[第 6 版试验与复现](技术文档/低速后重新使能.md) · [历版录像](作品演示/README.md)
+
+## 低速后重新使能
+
+同一模型中，断联后给定归零时轴速仍为 600 r/min。重新授权后，原主站在轴速 532.42 r/min 时以零给定使能；增加连续五条低速反馈判据后，使能时的轴速降至 29.29 r/min。六组记录区分模型轴速、报文反馈和给定。[逐拍结果与复现命令](技术文档/低速后重新使能.md)
 
 ## 转速与负载
 
@@ -41,7 +45,7 @@ make simulate
 
 第 2 版从开发组中选出一组 PI 参数。四组留出工况的最坏转速阶跃超调由 28.89% 降至本次数值记录精度下的 0.00%；最长稳定时间由 0.5033 s 降到 0.2566 s。[数据与复现](技术文档/速度环整定.md)
 
-这是同一电机模型里的对比，没有编码器量化和实际功率级。首页影片和默认回归仍用初版参数。
+这是同一电机模型里的对比，没有编码器量化和实际功率级。默认轨迹回归使用初版参数；第 6 版低速再使能试验使用整定后的参数。
 
 ## 处理器仿真
 

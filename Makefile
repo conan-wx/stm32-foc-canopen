@@ -6,7 +6,7 @@ BIN = build
 all: $(BIN)/servo_sim
 $(BIN):
 	mkdir -p $@
-$(BIN)/servo_sim: $(SRC)/simulation.c $(SRC)/foc.c $(SRC)/node.c $(SRC)/servo.h $(SRC)/feedback.h | $(BIN)
+$(BIN)/servo_sim: $(SRC)/simulation.c $(SRC)/foc.c $(SRC)/node.c $(SRC)/servo.h $(SRC)/feedback.h $(SRC)/plant.h | $(BIN)
 	$(CC) $(CFLAGS) $(SRC)/simulation.c $(SRC)/foc.c $(SRC)/node.c -lm -o $@
 simulate: $(BIN)/servo_sim
 	mkdir -p "$(BIN)/输出"
@@ -55,3 +55,15 @@ recovery-test: $(BIN)/recovery_test $(BIN)/recovery_edges
 	mkdir -p "$(BIN)/失联恢复"
 	$(BIN)/recovery_test > "$(BIN)/失联恢复/逐次记录.csv"
 	python3 自动测试/复核失联恢复.py "$(BIN)/失联恢复/逐次记录.csv"
+
+.PHONY: recovery-plant-test
+$(BIN)/recovery_plant: $(SRC)/recovery_plant.c $(SRC)/slow_gate.c $(SRC)/slow_gate.h $(SRC)/recovery.c $(SRC)/recovery.h $(SRC)/node.c $(SRC)/foc.c $(SRC)/plant.h $(SRC)/servo.h | $(BIN)
+	$(CC) $(CFLAGS) -I$(SRC) $(SRC)/recovery_plant.c $(SRC)/slow_gate.c $(SRC)/recovery.c $(SRC)/node.c $(SRC)/foc.c -lm -o $@
+$(BIN)/gate_edges: 自动测试/低速判据.c $(SRC)/slow_gate.c $(SRC)/slow_gate.h $(SRC)/recovery.c $(SRC)/recovery.h $(SRC)/servo.h | $(BIN)
+	$(CC) $(CFLAGS) -I$(SRC) 自动测试/低速判据.c $(SRC)/slow_gate.c $(SRC)/recovery.c -o $@
+recovery-plant-test: $(BIN)/recovery_plant $(BIN)/gate_edges
+	$(BIN)/gate_edges
+	mkdir -p "$(BIN)/低速再使能"
+	$(BIN)/recovery_plant > "$(BIN)/低速再使能/逐次记录.csv"
+	python3 自动测试/复核低速恢复.py "$(BIN)/低速再使能/逐次记录.csv" "$(BIN)/低速再使能/结果.csv"
+	python3 复现工具/绘制低速再使能.py "$(BIN)/低速再使能/逐次记录.csv" "$(BIN)/低速再使能/轴速对照.svg"

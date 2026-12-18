@@ -1,0 +1,7 @@
+case,fault_shaft_rpm,qualified_ms,enabled_ms,enabled_shaft_rpm,enabled_tpdo_rpm,early_command_accepted,first_reverse_target_ms,final_target_rpm,final_shaft_rpm
+v5_baseline,600.000000,,1930,532.417609,532,1,2000,-240,-240.000000
+gated,600.000000,7690,7730,29.294269,29,0,8500,-240,-239.986165
+no_new_command,600.000000,7690,7730,29.294269,29,0,,0,-0.000000
+external_drive,600.000000,,,,,0,,0,599.929984
+missing_feedback,600.000000,,,,,0,,0,15.523950
+no_permission,600.000000,,,,,0,,0,15.523950
