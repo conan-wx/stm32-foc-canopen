@@ -44,3 +44,14 @@ sil-test: sil-build
 .PHONY: feedback-test
 feedback-test: $(BIN)/servo_sim
 	python3 复现工具/反馈灵敏度.py
+
+.PHONY: recovery-test
+$(BIN)/recovery_test: 自动测试/恢复链路.c $(SRC)/recovery.c $(SRC)/recovery.h $(SRC)/node.c $(SRC)/servo.h | $(BIN)
+	$(CC) $(CFLAGS) -I$(SRC) 自动测试/恢复链路.c $(SRC)/recovery.c $(SRC)/node.c -o $@
+$(BIN)/recovery_edges: 自动测试/恢复判据.c $(SRC)/recovery.c $(SRC)/recovery.h $(SRC)/servo.h | $(BIN)
+	$(CC) $(CFLAGS) -I$(SRC) 自动测试/恢复判据.c $(SRC)/recovery.c -o $@
+recovery-test: $(BIN)/recovery_test $(BIN)/recovery_edges
+	$(BIN)/recovery_edges
+	mkdir -p "$(BIN)/失联恢复"
+	$(BIN)/recovery_test > "$(BIN)/失联恢复/逐次记录.csv"
+	python3 自动测试/复核失联恢复.py "$(BIN)/失联恢复/逐次记录.csv"
